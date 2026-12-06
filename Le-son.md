@@ -18,6 +18,10 @@ Une réverbération stéréo, générée à l’activation du son, simule l’é
 
 *Reverie* de Scott Buckley ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) accompagne le voyage. Elle n’est téléchargée qu’à l’activation du son et joue sous les bruits du train. Voir les [crédits](https://github.com/john7440/portfolio-showcase/blob/main/CREDITS.md).
 
+## Un choix retenu
+
+Le site se souvient du choix du visiteur dans son navigateur. S’il avait laissé le son activé, le bouton pulse doucement à son retour et le son reprend à son premier clic, toucher ou touche du clavier : les navigateurs interdisent de démarrer le son sans un geste. Couper le son est retenu de la même façon.
+
 ## Discrétion
 
 Tout se coupe quand l’onglet est caché ou que la scène sort de l’écran, et reprend au retour.
