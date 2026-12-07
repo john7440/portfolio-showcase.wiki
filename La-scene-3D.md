@@ -35,6 +35,8 @@ Des milliers de conifères instanciés, avec deux niveaux de détail :
 
 Le passage de l’un à l’autre se fait par un **fondu tramé** : chaque pixel choisit l’un ou l’autre modèle. Il n’y a donc pas de transparence à trier.
 
+L’ombre d’un arbre en fondu s’estompe avec lui. Sa trame est accrochée au paysage, et non à la carte d’ombres qui suit le train : sans cela, l’ombre scintillait à chaque rafraîchissement. Dans l’ombre du phare, qui suit le train en continu, un arbre en fondu projette son ombre entière ou rien.
+
 ## L’eau et l’atmosphère
 
 - **Le lac** reflète la vallée grâce à un miroir planaire, déformé par des rides croisées. Le reflet n’est recalculé que si l’image change.
@@ -47,4 +49,6 @@ Villages et hameaux suivent les courbes du terrain, avec chapelle, fermes, verge
 
 ## La lumière
 
-Un soleil bas projette les ombres, et le ciel froid du soir éclaire les zones d’ombre. Les lumières chaudes des fenêtres et des lampadaires sont limitées à un **budget fixe** : elles sont attribuées aux sources les plus proches du train, et une source ne change qu’une fois éteinte en fondu.
+Un soleil bas projette les ombres, et le ciel froid du soir éclaire les zones d’ombre. La zone d’ombre suit le train **par pas entiers de texel** : les ombres immobiles restent parfaitement immobiles d’un rafraîchissement à l’autre.
+
+Les lumières chaudes des fenêtres et des lampadaires sont limitées à un **budget fixe** : elles sont attribuées aux sources les plus proches du train, et une source ne change qu’une fois éteinte en fondu. Avec un petit budget, comme en mode léger, ce fondu dure une demi-seconde pour passer inaperçu.

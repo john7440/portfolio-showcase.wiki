@@ -4,17 +4,32 @@ Une scène 3D complète doit rester fluide sur un ordinateur comme sur une table
 
 ## Un réglage par appareil
 
-| | Ordinateur | Téléphone | Tablette |
-|---|---|---|---|
-| Images par seconde | 60 au plus | 30 | 30 |
-| Densité de pixels | jusqu’à 1,35 | 1,25, budget de 780 000 pixels | 1,25, budget de 780 000 pixels |
-| Carte d’ombres | 2048 px | 1024 px | 1024 px |
-| Arbres détaillés jusqu’à | 48 m | 22 m | 22 m |
-| Lumières chaudes / lampadaires | 8 / 4 | 4 / 2 | 4 / 2 |
-| Mise à jour des ombres en mouvement | toutes les 32 ms | toutes les 66 ms | toutes les 150 ms |
-| Reflet du lac | oui | oui | non |
+| | Ordinateur | Ordinateur léger | Téléphone | Tablette |
+|---|---|---|---|---|
+| Images par seconde | 60 au plus | 30 | 30 | 30 |
+| Densité de pixels | jusqu’à 1,35 | 1 au plus | 1,25, budget de 780 000 pixels | 1,25, budget de 780 000 pixels |
+| Carte d’ombres | 2048 px | 1024 px | 1024 px | 1024 px |
+| Arbres détaillés jusqu’à | 48 m | 38 m | 22 m | 22 m |
+| Lumières chaudes / lampadaires | 8 / 4 | 4 / 2 | 4 / 2 | 4 / 2 |
+| Mise à jour des ombres en mouvement | toutes les 32 ms | toutes les 66 ms | toutes les 66 ms | toutes les 150 ms |
+| Ombres des sapins | oui | petits ronds flous | oui | oui |
+| Ombre du phare | oui | non | oui | oui |
+| Intensité des ombres | 100 % | 60 % | 100 % | 100 % |
+| Reflet du lac | oui | non | oui | non |
 
 Un appareil tactile est traité comme un téléphone ou une tablette, quelle que soit la largeur de son écran. Une tablette se reconnaît à son plus petit côté, d’au moins 600 px. Elle a plusieurs fois les pixels d’un téléphone : les images qui recalculent les ombres ou le reflet du lac lui coûtaient deux à trois fois une image normale et se voyaient comme des saccades.
+
+## Le mode léger des ordinateurs modestes
+
+Un ordinateur sans écran tactile n’est pas forcément puissant. Un PC modeste passe en **mode léger** de trois façons :
+
+- **Dès le départ**, si sa carte graphique est ancienne ou logicielle (Intel HD/UHD, SwiftShader, llvmpipe…) ou s’il a 4 Go de mémoire ou moins.
+- **En cours de route**, si le moniteur de performances constate qu’il ne tient pas 60 images par seconde. Il passe alors en direct à 30 images par seconde, avec moins de pixels, des ombres rafraîchies moins souvent et des sapins sans ombre portée. Les mesures prises quand la fenêtre n’a pas le focus, ou juste après une pause du rendu, sont ignorées : un onglet en arrière-plan ne fait pas passer un bon PC en mode léger.
+- **À la visite suivante**, puisque le choix est retenu dans le navigateur. Le site démarre alors aussi avec la carte d’ombres réduite, moins de lumières, sans ombre du phare et sans miroir du lac. Ces réglages ne changent qu’au démarrage : les modifier en pleine visite recompilerait les shaders, un à-coup pire que celui qu’on veut éviter.
+
+Les sapins sont l’essentiel du calcul des ombres, puisque chacun est dessiné une seconde fois dans la carte d’ombres. En mode léger, **un petit rond flou** au pied de chaque arbre remplace son ombre, en un seul appel de dessin pour toute la forêt. Les autres ombres sont adoucies pour s’accorder avec ces ronds.
+
+Pour tester : `?qualite=leger` force le mode léger, `?qualite=complet` revient à la qualité complète et efface le choix retenu, et `?perf` affiche en bas à gauche le mode, les images par seconde, la plus longue image, les à-coups et la carte graphique.
 
 ## Une cadence régulière plutôt que maximale
 
@@ -27,14 +42,14 @@ Mesuré sur téléphone et tablette : 30 images par seconde régulières, des im
 ## Ne dessiner que ce qui compte
 
 - La boucle de rendu **s’arrête** quand l’onglet est caché ou que la section du voyage sort de l’écran.
-- **Les ombres** et **le reflet du lac** ne sont pas recalculés à chaque image : leur fréquence dépend du mouvement du train et de l’appareil. Un train à l’arrêt réutilise la même ombre.
+- **Les ombres** et **le reflet du lac** ne sont pas recalculés à chaque image : leur fréquence dépend du mouvement du train et de l’appareil. Un train à l’arrêt réutilise la même ombre. Ils ne tombent jamais sur la même image : le reflet attend l’image suivante, ce qui évite une image trois fois plus lourde que les autres.
 - **Les objets semblables** sont fusionnés en une seule géométrie ou instanciés : voussoirs, arbres, maisons, objets d’hiver.
 - **Les lumières chaudes** sont limitées à un budget fixe, attribué aux sources proches du train.
 - **Les arbres lointains** sont des cartes plates au lieu de modèles de 4 800 triangles.
 
 ## Un filet de sécurité
 
-Si le rendu reste trop lent malgré ces réglages, un moniteur de performances (drei) baisse la résolution du canvas. Il ne s’active qu’une fois la scène prête : la compilation du premier affichage ne le déclenche pas par erreur.
+Si le rendu reste trop lent malgré ces réglages, un moniteur de performances (drei) fait passer un ordinateur en mode léger, puis baisse encore la résolution du canvas. Il ne s’active qu’une fois la scène prête : la compilation du premier affichage ne le déclenche pas par erreur.
 
 ## Le chargement
 
