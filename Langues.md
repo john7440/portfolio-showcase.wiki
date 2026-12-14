@@ -1,5 +1,7 @@
 # Langues
 
+**Français** · [English](Languages)
+
 Le portfolio existe en **français**, à la racine du site, et en **anglais**, sous [`/en/`](https://john7440.github.io/portfolio-showcase/en/). Les deux pages sont générées à la compilation à partir du même gabarit : chacune est complète dans le HTML, lisible sans JavaScript et indexée dans sa langue.
 
 ## Le choix automatique

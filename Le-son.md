@@ -1,5 +1,7 @@
 # Le son
 
+**Français** · [English](Sound)
+
 Le son est désactivé par défaut. Le bouton du son l’active ou le coupe, et le grand bouton **Partir en voyage** de la fenêtre d’embarquement l’active en même temps que le départ, sauf si le visiteur l’avait coupé lors d’une visite précédente.
 
 ## Des bruits synthétisés

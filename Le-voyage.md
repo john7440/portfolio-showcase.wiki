@@ -1,5 +1,7 @@
 # Le voyage
 
+**Français** · [English](The-journey)
+
 ## Le chargement et la fenêtre d’embarquement
 
 1. La page s’ouvre sur une **affiche** du premier plan de la scène, choisie selon l’écran : ordinateur, tablette en portrait ou téléphone. Il n’y a jamais d’écran vide.

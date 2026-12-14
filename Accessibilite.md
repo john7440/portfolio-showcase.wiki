@@ -1,5 +1,7 @@
 # Accessibilité
 
+**Français** · [English](Accessibility)
+
 ## Mouvements réduits
 
 Le mode **mouvements réduits** suit le réglage `prefers-reduced-motion` du système et peut aussi s’activer avec le bouton ◎. Dans ce mode, le train ne bouge plus au défilement, les trajets vers une gare se font d’un saut et la promenade automatique est désactivée : le bouton de la fenêtre d’embarquement devient « Rejoindre la première escale ».

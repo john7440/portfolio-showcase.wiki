@@ -9,3 +9,17 @@
 - [[Langues]]
 
 [Ouvrir le portfolio](https://john7440.github.io/portfolio-showcase/)
+
+---
+
+**[English](English)**
+
+- [[Tech stack|Tech-stack]]
+- [[The journey|The-journey]]
+- [[The 3D scene|The-3D-scene]]
+- [[Performance]]
+- [[Sound]]
+- [[Accessibility]]
+- [[Languages]]
+
+[Open the portfolio](https://john7440.github.io/portfolio-showcase/en/)

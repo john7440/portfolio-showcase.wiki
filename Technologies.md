@@ -1,5 +1,7 @@
 # Technologies
 
+**Français** · [English](Tech-stack)
+
 | Rôle | Technologie | Utilisation |
 |---|---|---|
 | Site | [Astro 6](https://astro.build) | Génère deux pages HTML statiques à partir d’un même gabarit : le français à la racine, l’anglais sous `/en/`. Le contenu des projets est déjà dans le HTML : il reste lisible sans JavaScript et par les moteurs de recherche |

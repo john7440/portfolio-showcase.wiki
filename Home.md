@@ -1,5 +1,7 @@
 # Au fil des projets — sous le capot
 
+**Français** · [English](English)
+
 Ce wiki explique comment fonctionne le portfolio **[Au fil des projets](https://john7440.github.io/portfolio-showcase/)** : un train à vapeur traverse de nuit une vallée alpine enneigée en 3D et s’arrête à une gare pour chacun des quatre projets, Distopia, Tartiflette Express, Carnet de rando et Refuge LMS. Le site existe en français et en [anglais](https://john7440.github.io/portfolio-showcase/en/).
 
 ## Les pages

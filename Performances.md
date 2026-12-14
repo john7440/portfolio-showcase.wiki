@@ -1,5 +1,7 @@
 # Performances
 
+**Français** · [English](Performance)
+
 Une scène 3D complète doit rester fluide sur un ordinateur comme sur une tablette. Le site adapte son rendu à l’appareil et évite tout travail inutile.
 
 ## Un réglage par appareil

@@ -1,5 +1,7 @@
 # La scène 3D
 
+**Français** · [English](The-3D-scene)
+
 Tout le décor est construit en code au chargement, avec three.js et React Three Fiber. Aucun modèle 3D n’est téléchargé.
 
 ## Le relief
