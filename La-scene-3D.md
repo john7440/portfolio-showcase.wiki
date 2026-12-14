@@ -10,7 +10,7 @@ Tout le décor est construit en code au chargement, avec three.js et React Three
 
 ## La voie et le viaduc
 
-Rails, traverses, ballast et viaduc en pierre suivent la même courbe que le train. Les **171 voussoirs** des arches sont dessinés en un seul appel grâce à un `InstancedMesh`. À l’ouest, la voie s’enfonce dans la montagne par un tunnel au portail en pierre.
+Rails, traverses (une tous les 50 cm) et ballast suivent la même courbe que le train. Le viaduc en pierre s’étend de 18 à 76 m, sur 9 arches : ses **171 voussoirs** sont dessinés en un seul appel grâce à un `InstancedMesh`. À chaque bout de la ligne, la voie s’enfonce dans la montagne par un tunnel au portail maçonné, dans une tranchée creusée dans la roche avec ses blocs et ses affleurements.
 
 ## Le train
 
@@ -22,26 +22,24 @@ Une locomotive à vapeur avec son embiellage animé, ses roues ajourées et sa c
 |---|---|
 | Distopia | Un cinéma Art déco, avec marquise et affiches |
 | Tartiflette Express | Un restaurant savoyard, avec sa salle visible à travers les vitres |
+| Carnet de rando | Un abri de départ de sentiers, avec son poteau indicateur et sa carte |
 | Refuge LMS | Un chalet-refuge, avec balcon et lanterne |
 
-Chaque gare a son parvis, son parking et ses détails. Les trois partagent une seule texture de pierre, dessinée une fois sur un canvas.
+Chaque gare a son parvis, son parking et ses détails. Les quatre partagent une seule texture de pierre, dessinée une fois sur un canvas.
 
 ## La forêt
 
-Des milliers de conifères instanciés, avec deux niveaux de détail :
+La forêt compte environ **2 000 sapins**. Chacun est un modèle d’environ **600 triangles** : sept étages de branches avec la neige posée dessus. Ces grandes surfaces restent stables à l’écran comme dans la carte d’ombres, là où des milliers d’aiguilles fines scintilleraient. Trois modèles suffisent : chaque arbre est tourné, agrandi et teinté différemment, et tous ceux d’un même modèle sont dessinés par **instanciation**.
 
-- **près de la caméra**, un arbre détaillé d’environ 4 800 triangles, avec de la neige posée sur les branches ;
-- **plus loin**, une carte plate pré-rendue à partir du vrai modèle, qui garde sa silhouette et son éclairage.
+La forêt est découpée en **tronçons de 90 m** : ceux qui sortent du champ de la caméra et de la carte d’ombres ne sont pas dessinés. Des lignes de visée limitent la hauteur des sapins pour qu’aucun ne cache le train.
 
-Le passage de l’un à l’autre se fait par un **fondu tramé** : chaque pixel choisit l’un ou l’autre modèle. Il n’y a donc pas de transparence à trier.
-
-L’ombre d’un arbre en fondu s’estompe avec lui. Sa trame est accrochée au paysage, et non à la carte d’ombres qui suit le train : sans cela, l’ombre scintillait à chaque rafraîchissement. Dans l’ombre du phare, qui suit le train en continu, un arbre en fondu projette son ombre entière ou rien.
+Seuls les sapins proches du train projettent une vraie ombre. Elle s’efface entre **26 et 38 m** grâce à une trame accrochée au paysage, et non à la carte d’ombres qui suit le train : sans cela, l’ombre scintillait à chaque rafraîchissement. Plus loin, un rond sombre et flou au pied de chaque arbre la remplace, en un seul appel de dessin pour toute la forêt.
 
 ## L’eau et l’atmosphère
 
 - **Le lac** reflète la vallée grâce à un miroir planaire, déformé par des rides croisées. Le reflet n’est recalculé que si l’image change.
-- **La brume** flotte sur le lac et dans la vallée, et le brouillard estompe le lointain.
-- **La neige** tombe dans le champ de la caméra.
+- **La brume** flotte sur le lac et dans la vallée. Un brouillard de 38 à 185 m estompe le lointain, et tout ce qui se trouve entièrement au-delà n’est plus dessiné.
+- **La neige** tombe dans le champ de la caméra : 1 800 flocons, 700 sur les écrans de moins de 760 px. Ils sont sur un calque que la caméra du miroir ne voit pas : ils ne se reflètent pas dans le lac.
 
 ## La vie de la vallée
 
@@ -49,6 +47,6 @@ Villages et hameaux suivent les courbes du terrain, avec chapelle, fermes, verge
 
 ## La lumière
 
-Un soleil bas projette les ombres, et le ciel froid du soir éclaire les zones d’ombre. La zone d’ombre suit le train **par pas entiers de texel** : les ombres immobiles restent parfaitement immobiles d’un rafraîchissement à l’autre.
+La scène est nocturne : la lune, seule lumière qui projette des ombres, et un ciel froid éclairent la vallée. La zone d’ombre suit le train **par pas entiers de texel** : les ombres immobiles restent parfaitement immobiles d’un rafraîchissement à l’autre.
 
 Les lumières chaudes des fenêtres et des lampadaires sont limitées à un **budget fixe** : elles sont attribuées aux sources les plus proches du train, et une source ne change qu’une fois éteinte en fondu. Avec un petit budget, comme en mode léger, ce fondu dure une demi-seconde pour passer inaperçu.

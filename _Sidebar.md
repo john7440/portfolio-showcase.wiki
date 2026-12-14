@@ -6,5 +6,6 @@
 - [[Performances]]
 - [[Le son|Le-son]]
 - [[Accessibilité|Accessibilite]]
+- [[Langues]]
 
 [Ouvrir le portfolio](https://john7440.github.io/portfolio-showcase/)
