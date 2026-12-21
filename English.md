@@ -4,6 +4,14 @@
 
 This wiki explains how the portfolio **[Au fil des projets](https://john7440.github.io/portfolio-showcase/en/)** (“Along the projects”) works: a steam train crosses a snowy Alpine valley at night, in 3D, and stops at a station for each of the four projects, Distopia, Tartiflette Express, Carnet de rando and Refuge LMS. The site exists in French and in English.
 
+## Sous la vapeur · Behind the steam
+
+Six 20-second animations in French reveal how the forest, train and snow come to life
+
+[![Preview of the six episodes](https://raw.githubusercontent.com/john7440/portfolio-showcase/main/docs/09-Infographies/apercu.jpg)](https://john7440.github.io/portfolio-showcase/docs/09-Infographies/la-foret-joue-collectif.html)
+
+[**Play the first episode**](https://john7440.github.io/portfolio-showcase/docs/09-Infographies/la-foret-joue-collectif.html) · [All six episodes](Behind-the-steam)
+
 ## The pages
 
 - **[[Tech stack|Tech-stack]]**: the tools used and what they do

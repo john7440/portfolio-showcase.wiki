@@ -1,5 +1,6 @@
 **[Accueil](Home)**
 
+- **[Infographies animées](Sous-la-vapeur)**
 - [[Technologies]]
 - [[Le voyage|Le-voyage]]
 - [[La scène 3D|La-scene-3D]]
@@ -14,6 +15,7 @@
 
 **[English](English)**
 
+- **[Animated explainers](Behind-the-steam)**
 - [[Tech stack|Tech-stack]]
 - [[The journey|The-journey]]
 - [[The 3D scene|The-3D-scene]]
